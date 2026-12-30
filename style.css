@@ -1,0 +1,145 @@
+/* 글꼴 — 이름: 어그로체 / 제목·작은 글씨: 한수원 한돋음 / 본문: 마루부리 */
+@font-face {
+  font-family: 'KhnpHandot';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/KHNPHD.woff') format('woff');
+  font-weight: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MaruBuri';
+  src: url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MaruBuri';
+  src: url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Aggravo';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroM.woff') format('woff');
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --ink: #15171c;
+  --H: 500px;            /* 한 줄의 높이 — main.js가 화면에 맞춰 정한다 */
+  --fs: 17px;
+  --pad: clamp(16px, 3.2vw, 46px);
+  --bar: 52px;
+  --title: 'KhnpHandot', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --name: 'Aggravo', 'KhnpHandot', 'Apple SD Gothic Neo', sans-serif;
+  --text: 'MaruBuri', 'Apple SD Gothic Neo', 'Noto Serif KR', serif;
+}
+* { box-sizing: border-box; }
+html { background: #c4d2de; color: var(--ink); scrollbar-color: rgba(21, 23, 28, 0.45) transparent; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 var(--fs)/1.75 var(--text); word-break: keep-all; overflow-wrap: break-word; }
+html:lang(en) body { word-break: normal; }
+h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--ink); color: #fff; }
+
+/* ── 고정된 화면 ─────────────────────────────────────────── */
+#stage { position: fixed; inset: 0 0 auto 0; height: 100vh; height: 100lvh; overflow: hidden; overflow: clip; }
+#ground, #furrow { position: absolute; left: 0; top: 0; }
+#furrow { pointer-events: none; }
+#world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+
+/* ── 줄 위의 것들 (자리는 main.js) ──────────────────────────── */
+.lane { display: contents; }
+.it { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: none; }
+.it.on, .measure .it { display: block; }
+.it.tube { display: block; visibility: hidden; } /* 유튜브는 display 가 꺼지면 멎는다 */
+.it.tube.on { visibility: visible; }
+.measure .it { visibility: hidden; }
+
+.name { font: 500 100px/1 var(--name); letter-spacing: -0.045em; white-space: nowrap; }
+.title { font: 400 100px/1.02 var(--title); letter-spacing: -0.03em; white-space: nowrap; }
+.title.two { white-space: normal; text-wrap: balance; overflow-wrap: normal; }
+.title:not(.two) wbr { display: none; }
+.meta { font: 400 calc(var(--fs) * 0.94)/1.5 var(--title); max-width: 34em; }
+.meta .y { display: inline-block; margin-right: 1em; }
+.meta .also { opacity: 0.72; }
+.intro { font: 400 var(--fs)/1.5 var(--title); white-space: nowrap; }
+.arrow { display: inline-block; font-size: 2.6em; line-height: 0.6; }
+
+.pic img, .pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tube .slot { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; }
+.tube .slot.on { opacity: 1; }
+.tube iframe { display: block; width: 100%; height: 100%; border: 0; }
+.pic figure, .pic { background: rgba(21, 23, 28, 0.16); }
+.pic figcaption { position: absolute; left: 0; bottom: 100%; padding-bottom: 6px; font: 400 calc(var(--fs) * 0.78)/1.35 var(--title); white-space: nowrap; }
+.pic.up figcaption { bottom: auto; top: 100%; padding: 6px 0 0; }
+.live canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+
+.play { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px 8px; background: var(--ink); color: #fff; font: 400 calc(var(--fs) * 0.88)/1.2 var(--title); }
+.tube .play { left: auto; right: 0; bottom: 100%; margin-bottom: 5px; padding: 3px 10px 4px; font-size: calc(var(--fs) * 0.78); }
+.audio { width: 270px; }
+.audio button { display: block; width: 100%; padding: 13px 16px 14px; text-align: left; background: var(--ink); color: #fff; font: 400 calc(var(--fs) * 1.04)/1.25 var(--title); }
+.audio .prog { display: block; height: 3px; margin-top: 10px; background: rgba(255, 255, 255, 0.28); }
+.audio .prog i { display: block; height: 100%; width: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 0; }
+
+.text { height: var(--H); column-fill: auto; column-gap: calc(var(--fs) * 2.4); }
+.text p + p { margin-top: 0.7em; }
+.text blockquote { font: 400 calc(var(--fs) * 1.9)/1.3 var(--title); letter-spacing: -0.02em; margin-bottom: 0.75em; text-wrap: balance; }
+.text dl { margin-top: 1.5em; font: 400 calc(var(--fs) * 0.9)/1.55 var(--title); }
+.text dl > div { break-inside: avoid; display: grid; grid-template-columns: 4.6em 1fr; gap: 0.6em; padding: 0.32em 0; }
+.text dt { opacity: 0.72; }
+.text dd span { display: block; }
+.text dd span + span { margin-top: 0.4em; }
+html:lang(en) .text dl > div { grid-template-columns: 7.4em 1fr; }
+.links { margin-top: 1.1em; display: flex; flex-wrap: wrap; gap: 0.5em 1.4em; break-inside: avoid; break-before: avoid; font: 400 calc(var(--fs) * 1.04)/1.5 var(--title); }
+.text .under { display: block; margin-top: 1.1em; break-inside: avoid; break-before: avoid; }
+.text .under img { display: block; width: 100%; background: #fff; }
+@media (max-width: 720px) { .text .under { width: 86%; } }
+.links a:hover, .text p a:hover { text-decoration-thickness: 3px; }
+
+.cv h3 { font: 400 calc(var(--fs) * 1.35)/1.3 var(--title); margin: 0 0 0.5em; break-after: avoid; }
+.cv ul { margin-bottom: 1.7em; }
+.cv li { display: grid; grid-template-columns: 5.2em 1fr; font-size: calc(var(--fs) * 0.92); line-height: 1.5; padding: 0.2em 0; break-inside: avoid; }
+.cv li .y { white-space: nowrap; font-family: var(--title); font-variant-numeric: tabular-nums; }
+.cv li em { font: 400 0.84em/1.2 var(--title); opacity: 0.72; margin-left: 0.6em; white-space: nowrap; }
+
+.reach a { display: block; font: 400 100px/1.16 var(--title); letter-spacing: -0.03em; white-space: nowrap; text-decoration: none; }
+.reach a:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.14em; }
+.colophon { width: 25em; font-size: calc(var(--fs) * 0.92); line-height: 1.7; }
+.colophon p + p { margin-top: 0.9em; }
+
+/* ── 위쪽 띠 ─────────────────────────────────────────────── */
+.bar { position: fixed; inset: 0 0 auto 0; height: var(--bar); padding: 0 var(--pad); display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); font: 400 16px/1 var(--title); z-index: 5; pointer-events: none; }
+.bar a, .bar button { pointer-events: auto; text-decoration: none; padding: 10px 0; white-space: nowrap; }
+.bar a:hover, .bar button:hover, .bar [aria-current], .bar [aria-pressed='true'], .bar [aria-expanded='true'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.32em; }
+.who { transition: opacity 0.3s; }
+.athome .who { opacity: 0; pointer-events: none; }
+.secs, .tools { display: flex; gap: inherit; }
+.tools { margin-left: auto; }
+
+/* ── 전체 보기 ── 줄마다 밭 한 이랑. 색과 그림은 canvas가 그리고 여기는 글자만 */
+#map { position: fixed; inset: 0; z-index: 4; opacity: 0; transition: opacity 0.25s; }
+#map.on { opacity: 1; }
+#map[hidden] { display: none; }
+#map button { position: absolute; left: 0; width: 100%; display: flex; align-items: center; gap: 0.9em; padding: 0 var(--pad); text-align: left; font: 400 var(--mfs, 20px)/1 var(--title); letter-spacing: -0.01em; white-space: nowrap; }
+#map button span { transition: transform 0.25s; }
+#map button span:first-child { overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+#map button span:last-child { font-size: 0.72em; flex: none; }
+#map button:hover span, #map button:focus-visible span { transform: translateX(0.6em); }
+#map button:focus-visible { outline-offset: -4px; }
+#map button[aria-current] span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+
+.noscript { position: relative; z-index: 9; padding: 80px var(--pad); }
+
+@media (max-width: 720px) {
+  :root { --bar: 46px; }
+  .bar { font-size: 15px; gap: 16px; }
+  .secs { display: none; }
+  #map button { justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
