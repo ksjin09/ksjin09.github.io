@@ -502,6 +502,12 @@ window.SITE = {
           'Shown at Singgeulbeonggeul Education Center, Syarosu-gil, as nine shared contacts on speakers and six individual contacts on headphones.',
         ],
       },
+      images: [
+        { src: 'images/ws-gwanak-listen.jpg', alt: { ko: '숲에서 헤드폰을 끼고 녹음기를 든 참여자의 뒷모습', en: 'A participant in headphones holding a recorder in the forest, seen from behind' }, credit: { ko: '영상 스틸: 관악문화재단TV', en: 'Video still: Gwanak Cultural Foundation' } },
+        { src: 'images/ws-gwanak-tree.jpg', alt: { ko: '나무줄기에 녹음 장비를 대고 있는 손', en: 'A hand holding recording equipment against a tree trunk' }, credit: { ko: '영상 스틸: 관악문화재단TV', en: 'Video still: Gwanak Cultural Foundation' } },
+        { src: 'images/ws-gwanak-edit.jpg', alt: { ko: '이어폰을 끼고 녹음한 소리를 화면에서 편집하는 참여자', en: 'A participant with earphones editing recorded sounds on screen' }, credit: { ko: '영상 스틸: 관악문화재단TV', en: 'Video still: Gwanak Cultural Foundation' } },
+      ],
+      links: [{ label: { ko: '프로그램 영상 (강사 인터뷰)', en: 'Program video (instructor interview)' }, url: 'https://youtu.be/FbeNtdzPSI0?t=133' }],
     },
   ],
 

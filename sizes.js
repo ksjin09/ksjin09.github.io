@@ -103,5 +103,17 @@ window.SIZES = {
  "images/ws-forest-walk.jpg": [
   1400,
   788
+ ],
+ "images/ws-gwanak-edit.jpg": [
+  1400,
+  787
+ ],
+ "images/ws-gwanak-listen.jpg": [
+  1400,
+  787
+ ],
+ "images/ws-gwanak-tree.jpg": [
+  1400,
+  787
  ]
 };
