@@ -493,14 +493,8 @@ window.SITE = {
       title: { ko: '새삶스런 예술 전파사', en: 'Sound workshop series' },
       place: { ko: '관악문화재단, 서울', en: 'Gwanak Cultural Foundation, Seoul' },
       body: {
-        ko: [
-          '사운드 워크숍 강사. 메이키메이키의 펌웨어를 고쳐, 닿았다/안 닿았다 대신 ‘얼마나 닿았는지’를 연속값으로 읽는 접촉 악기를 만들었다. 흑연 선처럼 저항이 높은 재료일수록 중간값이 살아나, 연필의 진하기가 곧 셈여림이 된다.',
-          '결과 전시: 싱글벙글교육센터, 샤로수길 — 공동 작업 9개 접점(스피커)과 개인 작업 6개 접점(헤드폰).',
-        ],
-        en: [
-          'Workshop instructor. Makey Makey firmware was modified to read not just touch or no touch but how much contact there is, as a continuous value. High-resistance materials such as pencil graphite keep the middle values alive, so the darkness of a pencil line becomes dynamics.',
-          'Shown at Singgeulbeonggeul Education Center, Syarosu-gil, as nine shared contacts on speakers and six individual contacts on headphones.',
-        ],
+        ko: ['약 10주 동안 사운드 강의를 하고, 참여자들의 결과물을 모아 전시를 열었다. 참여자들은 저마다 만들고 싶은 사운드 풍경을 창의적으로 재구성해 사운드 아트 작품으로 완성했다. 전시는 메이키메이키 보드를 이용해, 만지면 소리가 나는 인터랙티브 전시로 구상했다.'],
+        en: ['I taught sound for about ten weeks and gathered the participants’ work into an exhibition. Each participant creatively recomposed the soundscape they wanted to make into a sound art piece. The exhibition was conceived as an interactive one: with Makey Makey boards, the works sound when touched.'],
       },
       images: [
         { src: 'images/ws-gwanak-listen.jpg', alt: { ko: '숲에서 헤드폰을 끼고 녹음기를 든 참여자의 뒷모습', en: 'A participant in headphones holding a recorder in the forest, seen from behind' }, credit: { ko: '영상 스틸: 관악문화재단TV', en: 'Video still: Gwanak Cultural Foundation' } },
