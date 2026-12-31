@@ -15,7 +15,7 @@
              under: true 면 링크 밑에 작게 (누르면 크게 열림). 언어마다 그림이 다르면 src: { ko: '...', en: '...' }
      quote   글 맨 위 큰 문장,  body  본문 문단들
      facts   초연·공연·함께한 사람 같은 짧은 정보. 여러 개면 ko: ['하나', '둘'] 처럼 쓰면 줄이 나뉜다
-     links   [{ label: {ko, en}, url: 'https://...' }]  — 전체 영상·음원은 여기로 (드라이브는 '링크가 있는 모든 사용자' 공유)
+     links   [{ label: {ko, en}, url: 'https://...' }]  — 악보·전시 정보 같은 것. 전체 영상·음원은 걸지 않는다 (발췌만)
      excerpt 페이지 안에서 바로 보고 듣는 발췌. 파일은 media 폴더에. 영상과 소리를 둘 다 넣으려면 [ {...}, {...} ]
              영상 { video: 'media/파일.mp4', note: {ko, en} } → 제목 다음에서 소리 없이 반복, 버튼으로 소리
              음원 { audio: 'media/파일.m4a', note: {ko, en} } → 첫 사진 옆 버튼, 누르면 재생
@@ -97,7 +97,6 @@ window.SITE = {
       facts: [
         { k: { ko: '초연', en: 'Premiere' }, v: { ko: '2026.07.31, Cycle 30-004 / Sonic Nomads, 서울', en: '2026.07.31, Cycle 30-004 / Sonic Nomads, Seoul' } },
       ],
-      links: [{ label: { ko: '공연 영상', en: 'Live performance' }, url: 'https://youtu.be/GhN3wvHiNbM' }],
     },
     {
       id: 'the-ripple',
@@ -112,7 +111,6 @@ window.SITE = {
         { src: 'images/ripple-geophone.jpg', alt: { ko: '폭낭 뿌리에 지오폰을 꽂고 녹음하는 손', en: 'Recording a hackberry tree through a geophone set in its roots' } },
       ],
       excerpt: { audio: 'media/ripple.m4a', note: { ko: '2:15–3:19', en: '2:15–3:19' } },
-      links: [{ label: { ko: '음원 전체 (7:46)', en: 'Full recording (7:46)' }, url: 'https://drive.google.com/file/d/1gAFFBdDMNg0tkmhXRQGMBeeAZU-d_9tW/view' }],
       quote: { ko: '역사가 개인의 서사가 될 때', en: 'When history becomes a personal narrative' },
       body: {
         ko: [
@@ -162,8 +160,8 @@ window.SITE = {
         { k: { ko: '악보', en: 'Score' }, v: { ko: '곡의 네 막을 도시의 지도로 엮은 그래픽 스코어. 왼쪽에서 오른쪽으로 읽지 않으며, 무엇을 먼저 연주할지는 연주자의 재량에 맡긴다.', en: 'A graphic score that weaves the four acts into a map of the city. It is not read from left to right; what to play first is left to the performer.' } },
       ],
       links: [
-        { label: { ko: '공연 영상', en: 'Live performance' }, url: 'https://youtu.be/pkFi46myxGA' },
-        { label: { ko: '악보 · 악보 영상 (한글판, 영문판)', en: 'Score and score video (Korean, English)' }, url: 'https://drive.google.com/drive/folders/1Yjn2C7KYmkYEe24VTGwNLx8ZtVrmhuVB' },
+        { label: { ko: '악보 PDF (한글판)', en: 'Score PDF (Korean)' }, url: 'https://drive.google.com/file/d/1d8gTvJRL6LB7mfOTn1s-5HlgKsF_Tswg/view' },
+        { label: { ko: '악보 PDF (영문판)', en: 'Score PDF (English)' }, url: 'https://drive.google.com/file/d/1ikSBd9umfOp9lph3fZKhzgMWgaTfjpYY/view' },
       ],
     },
     {
@@ -213,7 +211,6 @@ window.SITE = {
         { video: 'media/each-and-all.mp4', note: { ko: '9:24–9:56 · Part 1, 소프라노 장은수', en: '9:24–9:56 · Part 1, soprano Eunsoo Jang' } },
         { audio: 'media/each-and-all-part2.m4a', note: { ko: 'Part 2 · 3:17–4:28', en: 'Part 2 · 3:17–4:28' } },
       ],
-      links: [{ label: { ko: 'Part 2 음원 전체 (6:38)', en: 'Part 2, full recording (6:38)' }, url: 'https://drive.google.com/file/d/1FSoApEoL5Ldfn22iR-F3e1erfNOoircn/view' }],
       quote: { ko: '자연이라는 집단', en: 'The collective called nature' },
       body: {
         ko: [
@@ -295,7 +292,6 @@ window.SITE = {
         { src: 'images/mul.jpg', alt: { ko: '타악 연주 장면', en: 'Percussion in performance' } },
       ],
       excerpt: { video: 'media/mul.mp4', note: { ko: '6:30–7:06', en: '6:30–7:06' } },
-      links: [{ label: { ko: '전체 영상', en: 'Full video' }, url: 'https://drive.google.com/file/d/1Go3mPfp6A5BwfqIpeSusF3NvKlcUfzuP/view' }],
       quote: { ko: '물(物)에서 물(水)로', en: 'From matter (物) to water (水)' },
       body: {
         ko: [
@@ -332,7 +328,6 @@ window.SITE = {
       parts: [{ dur: '6:14', ch: 4 }],
       images: [{ src: 'images/freq.jpg', alt: { ko: '컨트롤러를 만지는 손과 노트북', en: 'Hands on a controller, with a laptop' } }],
       excerpt: { audio: 'media/freq-hierarchy.m4a', note: { ko: '5:06–6:10', en: '5:06–6:10' } },
-      links: [{ label: { ko: '음원 전체 (6:14)', en: 'Full recording (6:14)' }, url: 'https://drive.google.com/file/d/1PxARjHz1JcYDTMfKPAO4sjRD-uhwKiUI/view' }],
       quote: 'I Have a Dream',
       body: {
         ko: [
